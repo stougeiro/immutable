@@ -1,0 +1,59 @@
+{
+    "name": "stougeiro/immutable",
+    "description": "Immutable data structures for PHP arrays, providing strict separation between lists and objects, safe access semantics, key validation, and a clean, predictable API for defensive and expressive programming.",
+    "type": "library",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "stougeiro",
+            "email": "sidneytougeiro@gmail.com"
+        }
+    ],
+    "keywords": [
+        "immutable",
+        "immutability",
+        "readonly",
+        "array",
+        "dto",
+        "ddd",
+        "clean-architecture",
+        "data-structure",
+        "value-object",
+        "php",
+        "collection",
+        "typed-array",
+        "safe-access",
+        "defensive-programming"
+    ],
+    "support": {
+        "issues": "https://github.com/stougeiro/immutable/issues",
+        "source": "https://github.com/stougeiro/immutable"
+    },
+    "funding": [
+        {
+            "type": "buymeacoffee",
+            "url": "https://www.buymeacoffee.com/stougeiro"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "STDW\\Immutable\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    },
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.2"
+    }
+}

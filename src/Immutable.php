@@ -14,15 +14,15 @@
     {
         /** @var array<int|string, mixed>
          */
-        private array $raw;
+        protected array $raw;
 
         /** @var array<int|string, mixed>
          */
-        private array $data;
+        protected array $data;
 
         /** @var string
          */
-        private string $type;
+        protected string $type;
 
 
         /**
@@ -101,12 +101,32 @@
 
         /**
          * @param int|string $key 
+         * @param mixed $value 
+         * @throws ImmutableAccessException 
+         */
+        public function __set(int|string $key, mixed $value): void
+        {
+            throw new ImmutableAccessException("Cannot modify immutable object");
+        }
+
+        /**
+         * @param int|string $key 
          * @return bool 
          */
         public function __isset(int|string $key): bool
         {
             return isset($this->data[$key]);
         }
+
+        /**
+         * @param int|string $key 
+         * @throws ImmutableAccessException 
+         */
+        public function __unset(int|string $key): void
+        {
+            throw new ImmutableAccessException("Cannot unset properties on immutable objects");
+        }
+
 
 
         /** List
@@ -156,7 +176,7 @@
         /**
          * @return bool 
          */
-        private function isList(): bool
+        protected function isList(): bool
         {
             return $this->type === 'list';
         }
@@ -164,7 +184,7 @@
         /**
          * @return bool 
          */
-        private function isAssoc(): bool
+        protected function isAssoc(): bool
         {
             return $this->type === 'assoc';
         }
@@ -173,7 +193,7 @@
          * @param array<int|string, mixed> $array
          * @return string 
          */
-        private function classify(array $array): string
+        protected function classify(array $array): string
         {
             $hasString = false;
             $hasInt = false;

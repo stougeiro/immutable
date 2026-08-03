@@ -54,8 +54,8 @@ $data = Immutable::fromArray([
     ],
 ]);
 
-echo $data->user->name;   // "Sidney"
-echo $data->user->email;  // "sidney@example.com"
+echo $data->user->name; // "Sidney"
+echo $data->user->email; // "sidney@example.com"
 ```
 This shows object-style access for associative arrays, preserving structure and preventing mutation.
 
@@ -120,8 +120,8 @@ $response = [
 $data = Immutable::fromArray($response);
 
 // Safe access
-echo $data->user->name;                 // "Sidney"
-echo $data->user->addresses[1]['city']; // "Rio de Janeiro"
+echo $data->user->name; // "Sidney"
+echo $data->user->addresses[1]->city; // "Rio de Janeiro"
 
 // Convert back to array for output
 return json_encode($data->toArray());
@@ -164,7 +164,7 @@ $userDto = new UserDTO(
 
 // DTO usage
 echo $userDto->data->user->roles[0]; // "admin"
-echo $userDto->data->user->addresses[0]['zip']; // "01000-000"
+echo $userDto->data->user->addresses[0]->zip; // "01000-000"
 ```
 This pattern guarantees that service layers cannot mutate DTO data, preserving integrity across the application.
 
@@ -182,11 +182,12 @@ function fetchUserFromService(): Immutable
 $data = fetchUserFromService();
 
 // Safe deep access
-$city = $data->user->addresses[0]['city']; // "São Paulo"
+$city = $data->user->addresses[0]->city; // "São Paulo"
 
 // Safe isset chain
-if (isset($data->user->addresses[1]['zip'])) {
+if (isset($data->user->addresses[1]->zip)) {
     // zip exists
+    // "20000-000"
 }
 
 // Deep conversion for logging or debugging

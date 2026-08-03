@@ -56,7 +56,7 @@
             /** @property array<int|string, mixed> $raw */
             foreach ($this->raw as $key => $item) {
                 if (is_array($item)) {
-                    $this->data[$key] = immutable($item);
+                    $this->data[$key] = self::fromArray($item);
                 } else {
                     $this->data[$key] = $item;
                 } 
@@ -70,7 +70,7 @@
          */
         public static function fromArray(array $array): ImmutableInterface
         {
-            return immutable($array);
+            return new self($array);
         }
 
         /**

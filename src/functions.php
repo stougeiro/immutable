@@ -12,5 +12,5 @@
      */
     function immutable(array $array): ImmutableInterface
     {
-        return new Immutable($array);
+        return Immutable::fromArray($array);
     }

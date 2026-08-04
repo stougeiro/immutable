@@ -35,13 +35,16 @@
             $this->type = $this->classify($array);
 
             if ($this->isList()) {
-                /** @property array<int, mixed> $raw */
+                /** @property array<int, mixed> $raw
+                 */
                 $this->raw = array_values($array);
             } else if ($this->isAssoc()) {
-                /** @property array<string, mixed> $raw */
+                /** @property array<string, mixed> $raw
+                 */
                 $this->raw = $array;
 
-                /** @var array<int, string> $keys */
+                /** @var array<int, string> $keys
+                 */
                 $keys = array_keys($this->raw);
 
                 foreach ($keys as $key) {
@@ -53,7 +56,8 @@
                 throw new ImmutableException("Mixed arrays are not supported");
             }
 
-            /** @property array<int|string, mixed> $raw */
+            /** @property array<int|string, mixed> $raw
+             */
             foreach ($this->raw as $key => $item) {
                 if (is_array($item)) {
                     $this->data[$key] = self::fromArray($item);
@@ -128,10 +132,14 @@
         }
 
 
-
         /** List
          */
 
+        /**
+         * @param int|string $offset 
+         * @return mixed 
+         * @throws ImmutableAccessException 
+         */
         public function offsetGet($offset): mixed
         {
             if ($this->isList()) {
@@ -141,6 +149,22 @@
             throw new ImmutableAccessException("Index access is only allowed on lists");
         }
 
+        /**
+         * @param int|string $offset 
+         * @param mixed $value 
+         * @return void 
+         * @throws ImmutableAccessException 
+         */
+        public function offsetSet($offset, $value): void
+        {
+            throw new ImmutableAccessException("Cannot modify immutable object");
+        }
+
+        /**
+         * @param int|string $offset 
+         * @return bool 
+         * @throws ImmutableAccessException 
+         */
         public function offsetExists($offset): bool
         {
             if ($this->isList()) {
@@ -150,16 +174,20 @@
             throw new ImmutableAccessException("Index access is only allowed on lists");
         }
 
-        public function offsetSet($offset, $value): void
-        {
-            throw new ImmutableAccessException("Cannot modify immutable object");
-        }
-
+        /**
+         * @param int|string $offset 
+         * @return void 
+         * @throws ImmutableAccessException 
+         */
         public function offsetUnset($offset): void
         {
             throw new ImmutableAccessException("Cannot modify immutable object");
         }
 
+        /**
+         * @return Traversable<int|string, mixed> 
+         * @throws ImmutableAccessException 
+         */
         public function getIterator(): Traversable
         {
             if ($this->isList()) {
@@ -195,22 +223,21 @@
          */
         protected function classify(array $array): string
         {
-            $hasString = false;
             $hasInt = false;
+            $hasString = false;
+
+            /** @var array<int, int|string> $keys
+             */
             $keys = array_keys($array);
 
             foreach ($keys as $key) {
-                if (is_int($key)) {
-                    $hasInt = true;
-                } else {
-                    $hasString = true;
-                }
+                is_int($key) ? ($hasInt = true) : ($hasString = true);
 
                 if ($hasInt && $hasString) {
                     return 'mixed';
                 }
             }
 
-            return $hasString ? 'assoc' : 'list';
+            return $hasInt ? 'list' : 'assoc';
         }
     }

@@ -7,12 +7,12 @@
 
     it('41 rejects invalid property names', function () {
         expect(fn() => new Immutable(['invalid-key' => 'x']))
-            ->toThrow(ImmutableException::class);
+            ->toThrow(ImmutableException::class, "Invalid property name 'invalid-key'");
     });
 
     it('42 rejects mixed arrays', function () {
         expect(fn() => new Immutable(['name' => 'Sidney', 10 => 'x']))
-            ->toThrow(ImmutableException::class);
+            ->toThrow(ImmutableException::class, 'Mixed arrays are not supported');
     });
 
     it('43 rejects mutation attempts (object)', function () {
@@ -20,11 +20,11 @@
 
         expect(fn() => call_user_func(function () use ($obj) {
             $obj->name = 123;
-        }))->toThrow(ImmutableAccessException::class);
+        }))->toThrow(ImmutableAccessException::class, 'Cannot modify immutable object');
 
         expect( function() use ($obj) {
             unset($obj->name);
-        })->toThrow(ImmutableAccessException::class);
+        })->toThrow(ImmutableAccessException::class, 'Cannot unset properties on immutable objects');
     });
 
     it('44 rejects mutation attempts (list)', function () {
@@ -32,9 +32,9 @@
 
         expect(fn() => call_user_func(function () use ($obj) {
             $obj[0] = 123;
-        }))->toThrow(ImmutableAccessException::class);
+        }))->toThrow(ImmutableAccessException::class, 'Cannot modify immutable object');
 
         expect( function() use ($obj) {
             unset($obj[0]);
-        })->toThrow(ImmutableAccessException::class);
+        })->toThrow(ImmutableAccessException::class, 'Cannot modify immutable object');
     });

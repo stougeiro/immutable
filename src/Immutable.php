@@ -238,6 +238,6 @@
                 }
             }
 
-            return $hasInt ? 'list' : 'assoc';
+            return ( ! $hasString || $hasInt) ? 'list' : 'assoc';
         }
     }

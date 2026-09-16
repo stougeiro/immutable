@@ -15,7 +15,7 @@
         $list = new Immutable([10, 20, 30]);
 
         expect(fn() => $list->foo)
-            ->toThrow(ImmutableAccessException::class);
+            ->toThrow(ImmutableAccessException::class, 'Property access is only allowed on objects');
     });
 
     it('23 allows iteration on lists', function () {
@@ -28,4 +28,17 @@
         }
 
         expect($collected)->toEqual($array);
+    });
+
+    it('24 offsetGet returns null for out-of-bounds index', function () {
+        $list = new Immutable([10, 20, 30]);
+
+        expect($list[999])->toBeNull();
+    });
+
+    it('25 offsetExists returns false for non-existent index', function () {
+        $list = new Immutable([10, 20, 30]);
+
+        expect(isset($list[999]))->toBeFalse();
+        expect(isset($list[0]))->toBeTrue();
     });

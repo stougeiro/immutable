@@ -14,12 +14,24 @@
         $obj = new Immutable(['name' => 'Sidney']);
 
         expect(fn() => $obj[0])
-            ->toThrow(ImmutableAccessException::class);
+            ->toThrow(ImmutableAccessException::class, 'Index access is only allowed on lists');
     });
 
     it('33 does not allow iteration on objects', function () {
         $obj = new Immutable(['name' => 'Sidney']);
 
         expect(fn() => iterator_to_array($obj))
-            ->toThrow(ImmutableAccessException::class);
+            ->toThrow(ImmutableAccessException::class, 'Iteration is only allowed on lists');
+    });
+
+    it('34 __get returns null for non-existent keys', function () {
+        $obj = new Immutable(['name' => 'Sidney']);
+
+        expect($obj->nonExistent)->toBeNull();
+    });
+
+    it('35 __isset returns false for non-existent keys', function () {
+        $obj = new Immutable(['name' => 'Sidney']);
+
+        expect(isset($obj->nonExistent))->toBeFalse();
     });

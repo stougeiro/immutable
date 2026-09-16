@@ -4,26 +4,7 @@
 
 
     it('71 converts nested immutable objects to arrays using chained access', function () {
-        $data = Immutable::fromArray([
-            'user' => [
-                'name' => 'Sidney',
-                'roles' => ['admin', 'editor'],
-                'addresses' => [
-                    [
-                        'type' => 'home',
-                        'street' => 'Rua das Flores, 123',
-                        'city' => 'São Paulo',
-                        'zip' => '01000-000',
-                    ],
-                    [
-                        'type' => 'work',
-                        'street' => 'Av. Central, 456',
-                        'city' => 'Rio de Janeiro',
-                        'zip' => '20000-000',
-                    ],
-                ],
-            ],
-        ]);
+        $data = Immutable::fromArray(nestedUserData());
 
         // user object → array
         $userArray = $data->user->toArray();

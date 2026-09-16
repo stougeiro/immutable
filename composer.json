@@ -51,7 +51,10 @@
     "autoload-dev": {
         "psr-4": {
             "Tests\\": "tests/"
-        }
+        },
+        "files": [
+            "tests/helpers.php"
+        ]
     },
     "require-dev": {
         "phpstan/phpstan": "^2.2",

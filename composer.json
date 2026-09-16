@@ -46,7 +46,7 @@
         ]
     },
     "require": {
-        "php": ">=8.1"
+        "php": ">=8.2"
     },
     "autoload-dev": {
         "psr-4": {
@@ -55,7 +55,7 @@
     },
     "require-dev": {
         "phpstan/phpstan": "^2.2",
-        "pestphp/pest": "^5.0"
+        "pestphp/pest": "^3.8"
     },
     "config": {
         "allow-plugins": {

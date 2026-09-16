@@ -27,8 +27,8 @@
 
         /**
          * @param array<int|string, mixed> $array
-         * @return void 
-         * @throws ImmutableException 
+         * @return void
+         * @throws ImmutableException
          */
         public function __construct(array $array)
         {
@@ -70,7 +70,8 @@
 
         /**
          * @param array<int|string, mixed> $array
-         * @return ImmutableInterface 
+         * @return ImmutableInterface
+         * @throws ImmutableException
          */
         public static function fromArray(array $array): ImmutableInterface
         {
@@ -90,9 +91,9 @@
          */
 
         /**
-         * @param int|string $key 
-         * @return mixed 
-         * @throws ImmutableAccessException 
+         * @param int|string $key
+         * @return mixed
+         * @throws ImmutableAccessException
          */
         public function __get(int|string $key): mixed
         {
@@ -104,9 +105,10 @@
         }
 
         /**
-         * @param int|string $key 
-         * @param mixed $value 
-         * @throws ImmutableAccessException 
+         * @param int|string $key
+         * @param mixed $value
+         * @return void
+         * @throws ImmutableAccessException
          */
         public function __set(int|string $key, mixed $value): void
         {
@@ -114,8 +116,8 @@
         }
 
         /**
-         * @param int|string $key 
-         * @return bool 
+         * @param int|string $key
+         * @return bool
          */
         public function __isset(int|string $key): bool
         {
@@ -123,8 +125,9 @@
         }
 
         /**
-         * @param int|string $key 
-         * @throws ImmutableAccessException 
+         * @param int|string $key
+         * @return void
+         * @throws ImmutableAccessException
          */
         public function __unset(int|string $key): void
         {
@@ -136,9 +139,9 @@
          */
 
         /**
-         * @param int|string $offset 
-         * @return mixed 
-         * @throws ImmutableAccessException 
+         * @param int|string $offset
+         * @return mixed
+         * @throws ImmutableAccessException
          */
         public function offsetGet($offset): mixed
         {
@@ -150,10 +153,10 @@
         }
 
         /**
-         * @param int|string $offset 
-         * @param mixed $value 
-         * @return void 
-         * @throws ImmutableAccessException 
+         * @param int|string $offset
+         * @param mixed $value
+         * @return void
+         * @throws ImmutableAccessException
          */
         public function offsetSet($offset, $value): void
         {
@@ -161,9 +164,9 @@
         }
 
         /**
-         * @param int|string $offset 
-         * @return bool 
-         * @throws ImmutableAccessException 
+         * @param int|string $offset
+         * @return bool
+         * @throws ImmutableAccessException
          */
         public function offsetExists($offset): bool
         {
@@ -175,9 +178,9 @@
         }
 
         /**
-         * @param int|string $offset 
-         * @return void 
-         * @throws ImmutableAccessException 
+         * @param int|string $offset
+         * @return void
+         * @throws ImmutableAccessException
          */
         public function offsetUnset($offset): void
         {
@@ -185,8 +188,8 @@
         }
 
         /**
-         * @return Traversable<int|string, mixed> 
-         * @throws ImmutableAccessException 
+         * @return Traversable<int|string, mixed>
+         * @throws ImmutableAccessException
          */
         public function getIterator(): Traversable
         {
@@ -202,7 +205,7 @@
          */
 
         /**
-         * @return bool 
+         * @return bool
          */
         protected function isList(): bool
         {
@@ -210,7 +213,7 @@
         }
 
         /**
-         * @return bool 
+         * @return bool
          */
         protected function isAssoc(): bool
         {
@@ -219,18 +222,14 @@
 
         /**
          * @param array<int|string, mixed> $array
-         * @return string 
+         * @return string
          */
         protected function classify(array $array): string
         {
             $hasInt = false;
             $hasString = false;
 
-            /** @var array<int, int|string> $keys
-             */
-            $keys = array_keys($array);
-
-            foreach ($keys as $key) {
+            foreach ($array as $key => $_) {
                 is_int($key) ? ($hasInt = true) : ($hasString = true);
 
                 if ($hasInt && $hasString) {

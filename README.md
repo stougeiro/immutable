@@ -29,7 +29,7 @@ The core philosophy behind Immutable is to eliminate an entire class of bugs cau
   Invalid operations — such as calling methods on non-object list items, accessing nonexistent properties, or attempting mutation — produce clear, intentional exceptions. This makes debugging significantly easier and prevents silent failures.
 
 - **Conversion Back to Native Arrays**  
-  The `toArray()` method reconstructs the entire immutable structure back into a native PHP array. This conversion is deep, ensuring that nested immutable objects and lists are fully unwrapped. The returned array is a copy, not a reference, guaranteeing that the original immutable structure remains untouched even if the consumer modifies the resulting array.
+  The `toArray()` method returns the original array as provided during construction. Since PHP arrays are value types, this effectively provides a deep copy of the structure. Modifying the returned array does not affect the immutable instance.
 
 - **No Silent Type Coercion**  
   Immutable never converts lists into objects or objects into lists. If you attempt to access a list as an object or vice‑versa, an explicit exception is thrown.

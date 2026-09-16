@@ -14,7 +14,7 @@
      * @extends IteratorAggregate<int|string, mixed>
      */
     interface ImmutableInterface extends ArrayAccess, IteratorAggregate
-	{
+    {
         /**
          * @param array<int|string, mixed> $array
          * @return ImmutableInterface<int|string, mixed>

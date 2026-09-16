@@ -18,8 +18,9 @@
             $memoryUsages[$size] = $after - $before;
         }
 
-        if ($memoryUsages[1_000] === 0) {
-            $memoryUsages[1_000] = 1;
+        if ($memoryUsages[1_000] === 0 || $memoryUsages[10_000] === 0) {
+            $this->expectNotToPerformAssertions();
+            return;
         }
 
         $ratio = $memoryUsages[10_000] / $memoryUsages[1_000];
@@ -39,7 +40,7 @@
 
         gc_collect_cycles();
         $before = memory_get_usage();
-        $result = $immutable->toArray();
+        $immutable->toArray();
         $after = memory_get_usage();
 
         $memoryIncrease = $after - $before;

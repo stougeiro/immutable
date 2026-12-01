@@ -1,5 +1,5 @@
 {
-    "name": "stougeiro/immutable",
+    "name": "stougeiro/structure-immutable",
     "description": "Immutable data structures for PHP arrays, providing strict separation between lists and objects, safe access semantics, key validation, and a clean, predictable API for defensive and expressive programming.",
     "type": "library",
     "minimum-stability": "stable",
@@ -28,8 +28,8 @@
         "defensive-programming"
     ],
     "support": {
-        "issues": "https://github.com/stougeiro/immutable/issues",
-        "source": "https://github.com/stougeiro/immutable"
+        "issues": "https://github.com/stougeiro/structure-immutable/issues",
+        "source": "https://github.com/stougeiro/structure-immutable"
     },
     "funding": [
         {
@@ -39,14 +39,15 @@
     ],
     "autoload": {
         "psr-4": {
-            "STDW\\Immutable\\": "src/"
+            "STDW\\Structure\\Immutable\\": "src/"
         },
         "files": [
             "src/functions.php"
         ]
     },
     "require": {
-        "php": "^8.3"
+        "php": "^8.3",
+        "stougeiro/structure-contract": "^0.1"
     },
     "autoload-dev": {
         "psr-4": {

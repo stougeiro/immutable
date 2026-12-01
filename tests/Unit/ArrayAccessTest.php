@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
-use STDW\Immutable\Immutable;
-use STDW\Immutable\Exception\ImmutableAccessException;
+use STDW\Structure\Immutable\Immutable;
+use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 it('81 offsetExists throws on assoc objects', function () {

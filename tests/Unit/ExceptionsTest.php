@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 
-use STDW\Immutable\Immutable;
-use STDW\Immutable\Exception\ImmutableException;
-use STDW\Immutable\Exception\ImmutableAccessException;
+use STDW\Structure\Immutable\Immutable;
+use STDW\Structure\Immutable\Exception\ImmutableException;
+use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 it('41 rejects invalid property names', function () {

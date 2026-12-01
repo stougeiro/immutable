@@ -1,14 +1,14 @@
 <?php declare(strict_types=1);
 
-namespace STDW\Immutable;
+namespace STDW\Structure\Immutable;
 
 use Traversable;
 use ArrayIterator;
 use UnitEnum;
 
-use STDW\Immutable\Contract\ImmutableInterface;
-use STDW\Immutable\Exception\ImmutableException;
-use STDW\Immutable\Exception\ImmutableAccessException;
+use STDW\Contract\Structure\ImmutableInterface;
+use STDW\Structure\Immutable\Exception\ImmutableException;
+use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 class Immutable implements ImmutableInterface

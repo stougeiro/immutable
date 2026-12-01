@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 
-use STDW\Immutable\Immutable;
-use STDW\Immutable\Contract\ImmutableInterface;
-use STDW\Immutable\Exception\ImmutableException;
+use STDW\Structure\Immutable\Immutable;
+use STDW\Contract\Structure\ImmutableInterface;
+use STDW\Structure\Immutable\Exception\ImmutableException;
 
 
 class TestableImmutable extends Immutable

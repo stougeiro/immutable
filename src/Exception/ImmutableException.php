@@ -1,12 +1,13 @@
 <?php declare(strict_types=1);
 
-namespace STDW\Immutable\Exception;
+namespace STDW\Structure\Immutable\Exception;
 
 use RuntimeException;
 use Throwable;
+use STDW\Contract\Structure\StructureExceptionInterface;
 
 
-class ImmutableException extends RuntimeException
+class ImmutableException extends RuntimeException implements StructureExceptionInterface
 {
     /**
      * @param string $message

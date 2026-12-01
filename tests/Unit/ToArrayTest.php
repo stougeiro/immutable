@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-use STDW\Immutable\Immutable;
+use STDW\Structure\Immutable\Immutable;
 
 
 it('61 converts a list immutable back to a plain array', function () {

@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-use STDW\Immutable\Immutable;
+use STDW\Structure\Immutable\Immutable;
 
 
 it('P5 memory usage is proportional to data size', function () {

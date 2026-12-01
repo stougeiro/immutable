@@ -59,6 +59,18 @@ class Immutable implements ImmutableInterface
         return new static($array);
     }
 
+
+    /**
+     * Whether the key exists, even when its value is null.
+     *
+     * @param int|string $key
+     * @return bool
+     */
+    public function has(int|string $key): bool
+    {
+        return array_key_exists($key, $this->data);
+    }
+
     /**
      * @return array<int|string, mixed>
      */
@@ -74,6 +86,9 @@ class Immutable implements ImmutableInterface
 
         return $plain;
     }
+
+
+    /** Serialization */
 
     /**
      * @return array<int|string, mixed>
@@ -92,17 +107,6 @@ class Immutable implements ImmutableInterface
     public function __unserialize(array $data): void
     {
         throw new ImmutableAccessException('Immutable instances cannot be unserialized');
-    }
-
-    /**
-     * Whether the key exists, even when its value is null.
-     *
-     * @param int|string $key
-     * @return bool
-     */
-    public function has(int|string $key): bool
-    {
-        return array_key_exists($key, $this->data);
     }
 
 

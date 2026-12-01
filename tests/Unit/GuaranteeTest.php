@@ -1,6 +1,7 @@
 <?php declare(strict_types=1);
 
 use STDW\Immutable\Immutable;
+use STDW\Immutable\Exception\ImmutableAccessException;
 use STDW\Immutable\Exception\ImmutableException;
 use Tests\Fixtures\Status;
 
@@ -96,4 +97,38 @@ it('is safe to load the helper file more than once', function () {
     require __DIR__ .'/../../src/functions.php';
 
     expect(immutable(['name' => 'Sidney']))->toBeInstanceOf(Immutable::class);
+});
+
+it('does not leak references from the source array', function () {
+    $source = ['value' => 1];
+    $reference = &$source['value'];
+
+    $immutable = Immutable::fromArray($source);
+
+    $reference = 99;
+
+    expect($immutable->toArray()['value'])->toBe(1);
+});
+
+it('returns an independent array copy', function () {
+    $immutable = Immutable::fromArray(['nested' => ['value' => 1]]);
+
+    $array = $immutable->toArray();
+    $array['nested']['value'] = 99;
+
+    expect($immutable->toArray()['nested']['value'])->toBe(1);
+});
+
+it('blocks serialization', function () {
+    $immutable = Immutable::fromArray(['name' => 'Sidney']);
+
+    expect(fn () => serialize($immutable))
+        ->toThrow(ImmutableAccessException::class);
+});
+
+it('blocks unserialization of crafted payloads', function () {
+    $payload = 'O:'. strlen(Immutable::class) .':"'. Immutable::class .'":0:{}';
+
+    expect(fn () => unserialize($payload))
+        ->toThrow(ImmutableAccessException::class);
 });

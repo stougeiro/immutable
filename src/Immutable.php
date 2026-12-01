@@ -18,11 +18,6 @@ class Immutable implements ImmutableInterface
     /**
      * @var array<int|string, mixed>
      */
-    protected readonly array $raw;
-
-    /**
-     * @var array<int|string, mixed>
-     */
     protected readonly array $data;
 
     protected readonly string $type;
@@ -50,7 +45,6 @@ class Immutable implements ImmutableInterface
             $this->validateProperties($array);
         }
 
-        $this->raw = $array;
         $this->data = $this->normalize($array, $depth, $path);
     }
 
@@ -70,7 +64,34 @@ class Immutable implements ImmutableInterface
      */
     public function toArray(): array
     {
-        return $this->raw;
+        $plain = [];
+
+        foreach ($this->data as $key => $value) {
+            $plain[$key] = $value instanceof ImmutableInterface
+                ? $value->toArray()
+                : $value;
+        }
+
+        return $plain;
+    }
+
+    /**
+     * @return array<int|string, mixed>
+     * @throws ImmutableAccessException
+     */
+    public function __serialize(): array
+    {
+        throw new ImmutableAccessException('Immutable instances cannot be serialized');
+    }
+
+    /**
+     * @param array<int|string, mixed> $data
+     * @return void
+     * @throws ImmutableAccessException
+     */
+    public function __unserialize(array $data): void
+    {
+        throw new ImmutableAccessException('Immutable instances cannot be unserialized');
     }
 
     /**

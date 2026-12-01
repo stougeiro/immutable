@@ -46,7 +46,7 @@
         ]
     },
     "require": {
-        "php": ">=8.2"
+        "php": "^8.3"
     },
     "autoload-dev": {
         "psr-4": {
@@ -64,5 +64,11 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true
         }
+    },
+    "scripts": {
+        "stan": "@php vendor/bin/phpstan analyse -c phpstan.neon",
+        "test": "vendor/bin/pest --testsuite='Test Suite'",
+        "test:coverage": "vendor/bin/pest --testsuite='Test Suite' --coverage --min=80",
+        "test:perf": "vendor/bin/pest --testsuite=Performance"
     }
 }

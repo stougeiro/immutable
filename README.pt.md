@@ -248,7 +248,8 @@ lógica de domínio.
 
 Para tipos de retorno previsíveis, há a `ImmutableInterface`, permitindo
 type-hint de estruturas imutáveis em toda a aplicação. Também há o factory
-`Immutable::fromArray()` e o helper global `immutable()`.
+`Immutable::fromArray()` e o helper global `immutable()`. O construtor é interno;
+crie instâncias via `fromArray()` ou `immutable()`.
 
 ---
 

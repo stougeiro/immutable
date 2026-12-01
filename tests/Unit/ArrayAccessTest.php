@@ -5,7 +5,7 @@ use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 it('81 offsetExists throws on assoc objects', function () {
-    $obj = new Immutable(['name' => 'Sidney']);
+    $obj = Immutable::fromArray(['name' => 'Sidney']);
 
     expect(fn() => isset($obj[0]))
         ->toThrow(ImmutableAccessException::class, 'Index access is only allowed on lists');

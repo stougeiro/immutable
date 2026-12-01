@@ -5,7 +5,7 @@ use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 beforeEach(function () {
-    $this->obj = new Immutable(['name' => 'Sidney']);
+    $this->obj = Immutable::fromArray(['name' => 'Sidney']);
 });
 
 

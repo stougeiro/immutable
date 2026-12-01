@@ -241,7 +241,7 @@ Immutable was designed to fit naturally into any PHP application architecture â€
 
 To support predictable return types and stronger system expectations, Immutable provides an `ImmutableInterface`, allowing developers to typeâ€‘hint immutable structures throughout the application. This ensures consistent behavior and prevents accidental mutation at architectural boundaries.
 
-Immutable also includes a dedicated factory method, `Immutable::fromArray()`, which normalizes any array into a fully immutable structure. For convenience, a global helper function `immutable()` is available, offering a concise and expressive way to create immutable data wherever needed.
+Immutable also includes a dedicated factory method, `Immutable::fromArray()`, which normalizes any array into a fully immutable structure. For convenience, a global helper function `immutable()` is available, offering a concise and expressive way to create immutable data wherever needed. The constructor is internal; create instances through `fromArray()` or `immutable()`.
 
 ---
 

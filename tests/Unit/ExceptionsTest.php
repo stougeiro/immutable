@@ -6,17 +6,17 @@ use STDW\Structure\Immutable\Exception\ImmutableAccessException;
 
 
 it('41 rejects invalid property names', function () {
-    expect(fn() => new Immutable(['invalid-key' => 'x']))
+    expect(fn() => Immutable::fromArray(['invalid-key' => 'x']))
         ->toThrow(ImmutableException::class, "Invalid property name 'invalid-key'");
 });
 
 it('42 rejects mixed arrays', function () {
-    expect(fn() => new Immutable(['name' => 'Sidney', 10 => 'x']))
+    expect(fn() => Immutable::fromArray(['name' => 'Sidney', 10 => 'x']))
         ->toThrow(ImmutableException::class, 'Mixed arrays are not supported');
 });
 
 it('43 rejects mutation attempts (object)', function () {
-    $obj = new Immutable(['name' => 'Sidney']);
+    $obj = Immutable::fromArray(['name' => 'Sidney']);
 
     expect(fn() => call_user_func(function () use ($obj) {
         $obj->name = 123;
@@ -28,7 +28,7 @@ it('43 rejects mutation attempts (object)', function () {
 });
 
 it('44 rejects mutation attempts (list)', function () {
-    $obj = new Immutable(['Sidney']);
+    $obj = Immutable::fromArray(['Sidney']);
 
     expect(fn() => call_user_func(function () use ($obj) {
         $obj[0] = 123;

@@ -20,7 +20,7 @@ class TestableImmutable extends Immutable
 
 it('11 classifies lists correctly', function () {
     $array = [10, 20, 30];
-    $test = new TestableImmutable($array);
+    $test = TestableImmutable::fromArray($array);
 
     expect($test->testableIsList())->toBeTrue();
     expect($test->testableIsAssoc())->toBeFalse();
@@ -32,7 +32,7 @@ it('12 classifies objects correctly', function () {
         'name' => 'Sidney',
         'email' => 'sidney@example.com'
     ];
-    $test = new TestableImmutable($array);
+    $test = TestableImmutable::fromArray($array);
 
     expect($test->testableIsAssoc())->toBeTrue();
     expect($test->testableIsList())->toBeFalse();
@@ -42,12 +42,12 @@ it('12 classifies objects correctly', function () {
 it('13 detects mixed arrays', function () {
     $array = ['x', 'name' => 'Sidney'];
 
-    expect(fn() => new Immutable($array))
+    expect(fn() => Immutable::fromArray($array))
         ->toThrow(ImmutableException::class);
 });
 
 it('14 classifies empty array as list', function () {
-    $test = new TestableImmutable([]);
+    $test = TestableImmutable::fromArray([]);
 
     expect($test->testableIsList())->toBeTrue();
     expect($test->testableIsAssoc())->toBeFalse();

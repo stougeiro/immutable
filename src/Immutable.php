@@ -30,7 +30,7 @@ class Immutable implements ImmutableInterface
      * @return void
      * @throws ImmutableException
      */
-    final public function __construct(array $array, int $depth = 0, string $path = 'root')
+    final protected function __construct(array $array, int $depth = 0, string $path = 'root')
     {
         if ($depth > self::MAX_DEPTH) {
             throw new ImmutableException(
@@ -45,7 +45,7 @@ class Immutable implements ImmutableInterface
             $this->validateProperties($array);
         }
 
-        $this->data = $this->normalize($array, $depth, $path);
+        $this->data = $this->build($array, $depth, $path);
     }
 
 
@@ -288,7 +288,7 @@ class Immutable implements ImmutableInterface
      * @return array<int|string, mixed>
      * @throws ImmutableException
      */
-    protected function normalize(array $array, int $depth, string $path): array
+    protected function build(array $array, int $depth, string $path): array
     {
         $data = [];
 

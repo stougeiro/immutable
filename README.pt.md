@@ -112,7 +112,7 @@ desserialização burle o construtor e injete valores fora do domínio suportado
 Instale via Composer:
 
 ```bash
-composer require stougeiro/immutable
+composer require stougeiro/structure-immutable
 ```
 
 ## 🚀 Exemplos de uso

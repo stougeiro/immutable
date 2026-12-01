@@ -79,7 +79,7 @@ Serialization is intentionally **not supported**: `serialize()` and `unserialize
 Install via Composer:
 
 ```bash
-composer require stougeiro/immutable
+composer require stougeiro/structure-immutable
 ```
 
 ## 🚀 Usage Example

@@ -56,9 +56,9 @@ referências aninhadas.
   inexistentes ou tentar mutar — geram exceções claras e intencionais.
 
 - **Conversão de volta para arrays nativos**  
-  `toArray()` retorna o array original fornecido na construção. Como arrays PHP
-  são tipos de valor, isso efetivamente entrega uma cópia profunda: modificar o
-  array retornado não afeta a instância imutável.
+  `toArray()` reconstrói um array nativo equivalente a partir dos dados imutáveis.
+  Como arrays PHP são tipos de valor, isso efetivamente entrega uma cópia
+  profunda: modificar o array retornado não afeta a instância imutável.
 
 - **Sem coerção silenciosa de tipo**  
   O Immutable nunca converte listas em objetos nem objetos em listas. Acessar de
@@ -98,6 +98,12 @@ convenção nativa do PHP (`null` → `false`).
 
 `clone $immutable` é permitido e seguro: gera uma instância independente com o
 mesmo estado. Não há estado mutável compartilhado para vazar.
+
+### Serialização
+
+Serialização **não é suportada** intencionalmente: `serialize()` e
+`unserialize()` lançam `ImmutableAccessException`. Isso impede que a
+desserialização burle o construtor e injete valores fora do domínio suportado.
 
 ---
 

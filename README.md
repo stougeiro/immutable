@@ -34,7 +34,7 @@ The core philosophy behind Immutable is to eliminate an entire class of bugs cau
   Invalid operations — such as calling methods on non-object list items, accessing nonexistent properties, or attempting mutation — produce clear, intentional exceptions. This makes debugging significantly easier and prevents silent failures.
 
 - **Conversion Back to Native Arrays**  
-  The `toArray()` method returns the original array as provided during construction. Since PHP arrays are value types, this effectively provides a deep copy of the structure. Modifying the returned array does not affect the immutable instance.
+  The `toArray()` method rebuilds an equivalent native array from the immutable data. Since PHP arrays are value types, this effectively provides a deep copy of the structure. Modifying the returned array does not affect the immutable instance.
 
 - **No Silent Type Coercion**  
   Immutable never converts lists into objects or objects into lists. If you attempt to access a list as an object or vice‑versa, an explicit exception is thrown.
@@ -67,6 +67,10 @@ isset($data->name);      // false – native PHP isset semantics
 ### Cloning
 
 `clone $immutable` is allowed and safe: it produces an independent instance with the same state. There is no mutable shared state to leak.
+
+### Serialization
+
+Serialization is intentionally **not supported**: `serialize()` and `unserialize()` throw `ImmutableAccessException`. This prevents deserialization from bypassing the constructor and injecting values outside the supported domain.
 
 ---
 

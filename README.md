@@ -1,11 +1,13 @@
-![PHP](https://img.shields.io/badge/PHP-%20^8.2-777BB4)
+[English](README.md) | [Português](README.pt.md)
+
+![PHP](https://img.shields.io/badge/PHP-%20^8.3-777BB4)
 ![PHPStan-Level](https://img.shields.io/badge/PHPStan-Level%209-224488)
 ![Pest-php](https://img.shields.io/badge/Tests-Passed-019733)
 ![License](https://img.shields.io/badge/License-MIT-777)
 
 # Immutable
 
-Immutable is a rigorously designed data structure for PHP that enforces deep immutability across arrays, objects, and nested collections. It provides a predictable, safe, and expressive way to represent structured data without allowing accidental mutation, dynamic property creation, or silent type inconsistencies. Every value stored inside an `Immutable` instance is recursively normalized, ensuring that associative arrays become immutable objects, indexed arrays become immutable lists, and scalar values remain untouched. This strict normalization ensures that the structure you create is the structure you keep — permanently.
+Immutable is a rigorously designed data structure for PHP that enforces deep immutability across arrays, scalars and enums. It provides a predictable, safe, and expressive way to represent structured data without allowing accidental mutation, dynamic property creation, or silent type inconsistencies. Every value stored inside an `Immutable` instance is recursively normalized, ensuring that associative arrays become immutable objects, indexed arrays become immutable lists, and scalar values remain untouched. Values the library cannot guarantee to be immutable — plain objects, resources and closures — are rejected, so the guarantee stays absolute. This strict normalization ensures that the structure you create is the structure you keep — permanently.
 
 The core philosophy behind Immutable is to eliminate an entire class of bugs caused by unintended state changes. In traditional PHP arrays and objects, any part of the structure can be modified at any time, often far from where the data was originally created. Immutable prevents this by guaranteeing that once a structure is created, its shape and values cannot be altered — not directly, not indirectly, and not through nested references.
 
@@ -14,7 +16,10 @@ The core philosophy behind Immutable is to eliminate an entire class of bugs cau
 ## ✨ Features
 
 - **Deep Immutability**  
-  Every nested element — objects, lists, and scalar values — is recursively wrapped and protected. Attempts to modify, unset, or overwrite any property or index result in explicit exceptions. Dynamic property creation, silently allowed in native PHP, is strictly forbidden.
+  Every nested array, list, scalar and enum is recursively wrapped and protected. Attempts to modify, unset, or overwrite any property or index result in explicit exceptions. Dynamic property creation, silently allowed in native PHP, is strictly forbidden.
+
+- **Well-defined Domain**  
+  Only scalars, `null`, arrays and enums are accepted. Plain objects, resources and closures are rejected with a clear exception, because their immutability cannot be guaranteed. This keeps the promise of deep immutability absolute and auditable.
 
 - **Strict Structural Semantics**  
   `Immutable` distinguishes between associative arrays (treated as objects) and indexed arrays (treated as lists). This distinction is preserved throughout the entire structure. Accessing an object as a list or a list as an object triggers an access exception, preventing ambiguous or incorrect usage.
@@ -33,6 +38,35 @@ The core philosophy behind Immutable is to eliminate an entire class of bugs cau
 
 - **No Silent Type Coercion**  
   Immutable never converts lists into objects or objects into lists. If you attempt to access a list as an object or vice‑versa, an explicit exception is thrown.
+
+---
+
+## 🧱 Supported Values
+
+| Value | Accepted | Notes |
+|---|---|---|
+| scalar, `null` | yes | Copied by value. |
+| array | yes | Associative → immutable object; list → immutable list; nested arrays wrapped recursively. |
+| enum (`UnitEnum`) | yes | Immutable by language guarantee. |
+| plain object / resource / closure | **no** | `ImmutableException` with the offending path. |
+
+A **list** is defined strictly by `array_is_list()` (keys `0..n-1`). Arrays with non-sequential integer keys are rejected — call `array_values()` first to normalize a list. Mixed integer/string keys are rejected too. Nesting has a safety limit to stop recursive arrays.
+
+### Presence: `has()` vs `isset()`
+
+```php
+$data = Immutable::fromArray(['name' => null]);
+
+$data->has('name');      // true  – key exists, value is null
+$data->has('missing');   // false – key is absent
+isset($data->name);      // false – native PHP isset semantics
+```
+
+`has()` uses `array_key_exists` and distinguishes `null` from absent. `isset()` keeps PHP's native convention (`null` → `false`).
+
+### Cloning
+
+`clone $immutable` is allowed and safe: it produces an independent instance with the same state. There is no mutable shared state to leak.
 
 ---
 

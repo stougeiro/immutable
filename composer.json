@@ -54,7 +54,7 @@
             "Tests\\": "tests/"
         },
         "files": [
-            "tests/helpers.php"
+            "tests/nested_user_data.php"
         ]
     },
     "require-dev": {
